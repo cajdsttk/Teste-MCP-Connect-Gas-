@@ -1,0 +1,118 @@
+<app-main-layout>
+  <section class="form-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <span>Home</span><b>›</b><span>Configurações</span><b>›</b>
+      <span>Operacional</span><b>›</b><span>Janela Operacional</span><b>›</b>
+      <strong>{{ editMode ? 'Editar Janela Operacional' : 'Nova Janela Operacional' }}</strong>
+    </nav>
+
+    <div class="title-row">
+      <h1>{{ editMode ? 'Editar Janela Operacional' : 'Nova Janela Operacional' }}</h1>
+    </div>
+
+    <form [formGroup]="form" novalidate (ngSubmit)="salvar()">
+      <div class="primary-fields">
+        <label class="field tipo-field">
+          <span>Tipo <em>*</em></span>
+          <select formControlName="tipo">
+            <option value="" disabled>Selecione</option>
+            <option value="mensal">Mensal</option>
+            <option value="diaria">Diária</option>
+            <option value="intradiaria">Intradiária</option>
+          </select>
+        </label>
+
+        <label class="field nome-field">
+          <span>Nome <em>*</em></span>
+          <select formControlName="nome">
+            <option value="" disabled>Selecione</option>
+            <option value="ajuste-rota">Ajuste de Rota</option>
+            <option value="mensal">Mensal</option>
+          </select>
+        </label>
+
+        <fieldset class="vigencia-field">
+          <legend>Vigência</legend>
+          <label>
+            <span>Início <em>*</em></span>
+            <div class="date-input">
+              <input type="text" placeholder="DD/MM/AAAA" formControlName="vigenciaInicio">
+              <img src="assets/icons/calendar.svg" alt="">
+            </div>
+          </label>
+          <label>
+            <span>Fim <em>*</em></span>
+            <div class="date-input">
+              <input type="text" placeholder="DD/MM/AAAA" formControlName="vigenciaFim">
+              <img src="assets/icons/calendar.svg" alt="">
+            </div>
+          </label>
+          <label>
+            <span>Hora Início Operação <em>*</em></span>
+            <div class="time-input">
+              <input type="text" placeholder="HH:MM" formControlName="inicio">
+              <img src="assets/icons/schedule.svg" alt="">
+            </div>
+          </label>
+        </fieldset>
+      </div>
+
+      <fieldset class="process-field nomination">
+        <legend>Nominação</legend>
+        <div class="process-grid">
+          <label>
+            <span>Hora Início <em>*</em></span>
+            <div class="time-input"><input type="text" placeholder="HH:MM" formControlName="nominacaoInicio"><img src="assets/icons/schedule.svg" alt=""></div>
+          </label>
+          <label>
+            <span>Referência Início <em>*</em></span>
+            <select formControlName="nominacaoReferenciaInicio"><option value="" disabled>Selecione</option><option value="comercial">Comercial</option></select>
+          </label>
+          <label>
+            <span>Fim <em>*</em></span>
+            <div class="time-input"><input type="text" placeholder="HH:MM" formControlName="nominacaoFim"><img src="assets/icons/schedule.svg" alt=""></div>
+          </label>
+          <label>
+            <span>Referência Fim <em>*</em></span>
+            <select formControlName="nominacaoReferenciaFim"><option value="" disabled>Selecione</option><option value="comercial">Comercial</option></select>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="process-field programming">
+        <legend>Programação</legend>
+        <div class="process-grid">
+          <label>
+            <span>Hora Início <em>*</em></span>
+            <div class="time-input"><input type="text" placeholder="HH:MM" formControlName="programacaoInicio"><img src="assets/icons/schedule.svg" alt=""></div>
+          </label>
+          <label>
+            <span>Referência Início <em>*</em></span>
+            <select formControlName="programacaoReferenciaInicio"><option value="" disabled>Selecione</option><option value="comercial">Comercial</option></select>
+          </label>
+          <label>
+            <span>Fim <em>*</em></span>
+            <div class="time-input"><input type="text" placeholder="HH:MM" formControlName="programacaoFim"><img src="assets/icons/schedule.svg" alt=""></div>
+          </label>
+          <label>
+            <span>Referência Fim <em>*</em></span>
+            <select formControlName="programacaoReferenciaFim"><option value="" disabled>Selecione</option><option value="comercial">Comercial</option></select>
+          </label>
+        </div>
+      </fieldset>
+
+      <label class="observation">
+        <span>Observação (opcional)</span>
+        <textarea formControlName="observacao"></textarea>
+      </label>
+
+      <footer class="form-footer">
+        <span class="required-note"><img src="assets/icons/emergency.svg" alt=""><span>Preenchimento obrigatório</span></span>
+        <div>
+          <button class="cancel-button" type="button" (click)="cancelar()">Cancelar</button>
+          <button class="save-button" type="submit">Salvar <img src="assets/icons/save.svg" alt=""></button>
+        </div>
+      </footer>
+    </form>
+  </section>
+</app-main-layout>

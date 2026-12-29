@@ -1,0 +1,127 @@
+<app-main-layout>
+  <section class="operational-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <span>Home</span><b>›</b><span>Configurações</span><b>›</b>
+      <span>Operacional</span><b>›</b><strong>Janelas Operacionais</strong>
+    </nav>
+
+    <div class="title-row">
+      <h1><img src="assets/icons/settings.svg" alt=""> Janela Operacional</h1>
+      <div class="title-actions">
+        <button class="filter-button" type="button" (click)="filterOpen = !filterOpen">
+          <span>Filtros</span>
+          <img src="assets/icons/filter.svg" alt="">
+        </button>
+        <button class="new-button" type="button" (click)="novaJanela()">
+          <span>Novo</span>
+          <img src="assets/icons/add.svg" alt="">
+        </button>
+      </div>
+    </div>
+
+    <div class="filter-popover" *ngIf="filterOpen">
+      <label>Processo
+        <select><option>Todos os processos</option></select>
+      </label>
+      <label>Tipo de unidade
+        <select><option>Todos</option></select>
+      </label>
+      <button type="button" (click)="filterOpen = false">Aplicar</button>
+    </div>
+
+    <div class="table-wrap">
+      <div class="table-header">
+        <div class="col name">Nome</div>
+        <div class="col vigencia">Vigência</div>
+        <div class="col processo">Processo</div>
+        <div class="col inicio">Hora Início</div>
+        <div class="col fim">Hora Fim</div>
+        <div class="col actions">Ações</div>
+      </div>
+
+      <div class="row base-row">
+        <div class="cell name">Ajuste de Rota</div>
+        <div class="cell vigencia">10/11/2026 <span>–</span> 15/11/2026</div>
+        <div class="cell processo">Ajuste de Rota</div>
+        <div class="cell inicio">10:00</div>
+        <div class="cell fim">12:00</div>
+        <div class="cell actions">
+          <button type="button" (click)="editarJanela('ajuste-rota')" aria-label="Editar Ajuste de Rota"><img src="assets/icons/edit.svg" alt=""></button>
+          <button type="button" aria-label="Excluir Ajuste de Rota"><img src="assets/icons/delete.svg" alt=""></button>
+        </div>
+      </div>
+
+      <section class="group">
+        <div class="group-title"><strong>MENSAL</strong><button type="button" aria-label="Ver histórico mensal"><span>Histórico</span><img src="assets/icons/eye.svg" alt=""></button></div>
+        <div class="row monthly-row">
+          <div class="cell name">Mensal</div>
+          <div class="cell vigencia">20/11/2026 <span>–</span> 25/11/2026</div>
+          <div class="process-stack">
+            <div><span>Nominação</span><b>13:00</b><b>17:00</b></div>
+            <div><span>Programação</span><b>06:00</b><b>08:00</b></div>
+          </div>
+          <div class="cell actions">
+            <button type="button" (click)="editarJanela('mensal')" aria-label="Editar Mensal"><img src="assets/icons/edit.svg" alt=""></button>
+            <button type="button" aria-label="Excluir Mensal"><img src="assets/icons/delete.svg" alt=""></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="group">
+        <div class="group-title"><strong>DIÁRIA</strong><button type="button" aria-label="Ver histórico diário"><span>Histórico</span><img src="assets/icons/eye.svg" alt=""></button></div>
+        <div class="row daily-row">
+          <div class="cell name">Diária 1</div>
+          <div class="cell vigencia">10/05/2026 a 22/05/2027</div>
+          <div class="process-stack">
+            <div><span>Nominação</span><b>15:00</b><b>23:00</b></div>
+            <div><span>Programação</span><b>07:00</b><b>07:00</b></div>
+          </div>
+          <div class="cell actions">
+            <button type="button" (click)="editarJanela('diaria-1')" aria-label="Editar Diária 1"><img src="assets/icons/edit.svg" alt=""></button>
+            <button type="button" aria-label="Excluir Diária 1"><img src="assets/icons/delete.svg" alt=""></button>
+          </div>
+        </div>
+        <div class="row daily-row alternating">
+          <div class="cell name">Diária 2</div>
+          <div class="cell vigencia">23/03/2026 <span>–</span> 05/04/2026</div>
+          <div class="process-stack">
+            <div><span>Nominação</span><b>09:00</b><b>12:00</b></div>
+            <div><span>Programação</span><b>13:00</b><b>16:00</b></div>
+          </div>
+          <div class="cell actions">
+            <button type="button" (click)="editarJanela('diaria-2')" aria-label="Editar Diária 2"><img src="assets/icons/edit.svg" alt=""></button>
+            <button type="button" aria-label="Excluir Diária 2"><img src="assets/icons/delete.svg" alt=""></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="group">
+        <div class="group-title"><strong>INTRADIÁRIA</strong><button type="button" aria-label="Ver histórico intradiário"><span>Histórico</span><img src="assets/icons/eye.svg" alt=""></button></div>
+        <div class="row daily-row">
+          <div class="cell name">Intradiária 1</div>
+          <div class="cell vigencia">04/04/2026 <span>–</span> 18/04/2026</div>
+          <div class="process-stack">
+            <div><span>Nominação</span><b>08:00</b><b>09:30</b></div>
+            <div><span>Programação</span><b>10:00</b><b>11:30</b></div>
+          </div>
+          <div class="cell actions">
+            <button type="button" (click)="editarJanela('intradiaria-1')" aria-label="Editar Intradiária 1"><img src="assets/icons/edit.svg" alt=""></button>
+            <button type="button" aria-label="Excluir Intradiária 1"><img src="assets/icons/delete.svg" alt=""></button>
+          </div>
+        </div>
+        <div class="row daily-row alternating">
+          <div class="cell name">Intradiária 2</div>
+          <div class="cell vigencia">11/07/2026 <span>–</span> 19/07/2026</div>
+          <div class="process-stack">
+            <div><span>Nominação</span><b>00:30</b><b>00:55</b></div>
+            <div><span>Programação</span><b>10:00</b><b>02:00</b></div>
+          </div>
+          <div class="cell actions">
+            <button type="button" (click)="editarJanela('intradiaria-2')" aria-label="Editar Intradiária 2"><img src="assets/icons/edit.svg" alt=""></button>
+            <button type="button" aria-label="Excluir Intradiária 2"><img src="assets/icons/delete.svg" alt=""></button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+</app-main-layout>

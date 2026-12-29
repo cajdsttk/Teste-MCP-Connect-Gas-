@@ -1,0 +1,83 @@
+:root {
+  --blue: #0f5d96;
+  --blue-dark: #24466f;
+  --nav-orange: #f36f32;
+  --line: #d8dde2;
+  --text: #202b35;
+  --muted: #6e7781;
+  --header-gray: #686a6e;
+  --group-gray: #9da3a8;
+  --group-blue: #eef4f8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100%;
+  font-family: "Inter", Arial, sans-serif;
+  color: var(--text);
+  background: #f6f7f8;
+}
+
+main {
+  background: #f5f5f5 !important;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+:root {
+  --blue: #003b5c;
+  --orange: #ff8200;
+  --error: #f9423a;
+  --neutral-25: #f5f5f5;
+  --neutral-300: #acadaf;
+  --neutral-600: #56575a;
+  --neutral-700: #404041;
+  --line-gray: #d4d4d4;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("assets/fonts/Inter-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("assets/fonts/Inter-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Arimo";
+  src: url("assets/fonts/Arimo-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Arimo";
+  src: url("assets/fonts/Arimo-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
